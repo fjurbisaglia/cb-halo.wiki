@@ -357,7 +357,7 @@ Below is a structured comparison table where the **same user message** is handle
 | **0.2**     | Very safe, neutral, factual                | _[I want to travel]_               | _[That's wonderful! To assist you better, could you please provide the destination region, the amount of coverage you are looking for, and the type of trip (e.g., vacation, business, adventure)?]_                   |
 | **0.4**     | Neutral tone with slight friendliness      | _[I want to travel]_               | _[That sounds wonderful! To assist you with travel insurance, could you please provide the destination region, the amount you wish to be covered, and the type of trip you are planning?]_                             |
 | **0.7**     | Balanced: informative yet friendly         | _[I want to travel]_               | _[That sounds exciting! To assist you better, could you please provide the destination region, the amount of coverage you are looking for, and the type of trip (e.g., vacation, business, adventure)?]_                             |
-|
+
 | **0.9**     | Very conversational, engaging, expressive  | _[I want to travel]_               | _[I would be happy to assist you with travel insurance for your trip. Could you please provide the destination region, the amount of coverage you are looking for, and the type of trip (e.g., vacation, business, adventure)?
 ]_                             |
 
@@ -367,7 +367,7 @@ Below is a structured comparison table where the **same user message** is handle
 
 - All outputs use the **same prompt and context**, only temperature changes.
 - This configuration is settable **live** via [cb-halo.web.app/settings](https://cb-halo.web.app/settings) under the `Temperature` field.
-- The tone defined (e.g. `professional`, `friendly`) also interacts with temperature to influence output style.
+- The tone defined (e.g. `professional`, `friendly`) also interacts with temperature to influence output style. In this case for all the examples I used the tone "formal"
 
 This example illustrates how **fine-tuning the temperature lets each company customize the assistant’s personality** to match their brand and audience.
 
