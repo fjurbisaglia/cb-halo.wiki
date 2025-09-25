@@ -351,16 +351,12 @@ In CB Halo, the **temperature** parameter controls how creative or deterministic
 Below is a structured comparison table where the **same user message** is handled with **different temperature values**. You can fill in real examples from your own logs or tests.
 
 ---
-
-| Temperature | Description                                | User Message                       | Assistant Response                             |
-|-------------|--------------------------------------------|------------------------------------|-------------------------------------------------|
-| **0.2**     | Very safe, neutral, factual                | _[I want to travel]_               | _[That's wonderful! To assist you better, could you please provide the destination region, the amount of coverage you are looking for, and the type of trip (e.g., vacation, business, adventure)?]_                   |
-| **0.4**     | Neutral tone with slight friendliness      | _[I want to travel]_               | _[That sounds wonderful! To assist you with travel insurance, could you please provide the destination region, the amount you wish to be covered, and the type of trip you are planning?]_                             |
-| **0.7**     | Balanced: informative yet friendly         | _[I want to travel]_               | _[That sounds exciting! To assist you better, could you please provide the destination region, the amount of coverage you are looking for, and the type of trip (e.g., vacation, business, adventure)?]_                             |
-
-| **0.9**     | Very conversational, engaging, expressive  | _[I want to travel]_               | _[I would be happy to assist you with travel insurance for your trip. Could you please provide the destination region, the amount of coverage you are looking for, and the type of trip (e.g., vacation, business, adventure)?
-]_                             |
-
+| Temperature | Description                                | User Message         | Assistant Response                                                                                                                                                               |
+|-------------|--------------------------------------------|----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **0.1**     | Very safe, neutral, factual                | _I want to travel_   | _That's wonderful! To assist you better, could you please provide the destination region, the amount of coverage you are looking for, and the type of trip (e.g., vacation, business, adventure)?_ |
+| **0.4**     | Neutral tone with slight friendliness      | _I want to travel_   | _That sounds wonderful! To assist you with travel insurance, could you please provide the destination region, the amount you wish to be covered, and the type of trip you are planning?_ |
+| **0.7**     | Balanced: informative yet friendly         | _I want to travel_   | _That sounds exciting! To assist you better, could you please provide the destination region, the amount of coverage you are looking for, and the type of trip (e.g., vacation, business, adventure)?_ |
+| **0.9**     | Very conversational, engaging, expressive  | _I want to travel_   | _Awesome! Let’s make sure your trip is fully covered 😎 Just let me know where you're headed, how much medical coverage you’d like, and what kind of trip it is – adventure, vacation, business?_ |
 ---
 
 ### 📌 Notes:
