@@ -434,4 +434,53 @@ All the dynamic fields in the prompt — such as tone, bot name, company slogan,
 ---
 
 Overall, prompt engineering was used not just to shape **how** the assistant talks, but also **when** it acts — making the assistant capable of managing context, fallback logic, and dynamic configuration purely through its instructions.
+
+
+
+
+## 🚀 What would you improve with more time or resources?
+
+While the current version of the chatbot is fully functional and customizable, there are several areas that could be significantly improved with more time or resources:
+
+---
+
+### 🔄 Automatic Vector Refresh on Product Changes
+
+Although the list of available travel insurance plans can be viewed, edited, and extended via [https://cb-halo.web.app/insurances](https://cb-halo.web.app/insurances), **the vector embeddings are not automatically updated** when plans are modified or new ones are added.
+
+At the moment, embeddings are created in batch and pushed to Google Vertex AI Matching Engine via a script. This means that:
+
+- Editing a product’s description or features **won’t reflect** in vector search results.
+- Newly created products **won’t be considered** until a manual re-index is performed.
+
+🔧 **Planned improvement:** Add an automatic background job or function that re-generates and syncs the vector index whenever a plan is created or updated — ensuring that vector search always reflects the latest product data in real time.
+
+---
+
+### 🧠 Smarter Follow-Up Handling
+
+Currently, the assistant detects whether it should ask more questions, provide answers, or trigger a new product search. This logic is embedded in the prompt using rules and context.
+
+However, **some edge cases still require refinement**, such as:
+
+- Detecting subtle changes in user constraints that may or may not trigger a new query.
+- Supporting more advanced fallback strategies when the search returns no results.
+- Handling edge cases where users ask meta-questions (e.g., “What’s the difference between Standard and Premium?” before any plan was offered).
+
+---
+
+### 📊 Metrics and Analytics Dashboard
+
+Adding a lightweight dashboard to track:
+
+- Number of conversations
+- Common user queries
+- Top retrieved insurance plans
+- Temperature/tone effectiveness
+
+...would help iterate on prompt design and product positioning based on real-world usage data.
+
+---
+
+With these improvements, the CB Halo chatbot could evolve into a more autonomous, secure, and scalable AI assistant for travel insurance — capable of adapting in real time to content, context, and user behavior.
 ```
