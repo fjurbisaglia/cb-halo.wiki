@@ -354,11 +354,12 @@ Below is a structured comparison table where the **same user message** is handle
 
 | Temperature | Description                                | User Message                       | Assistant Response                             |
 |-------------|--------------------------------------------|------------------------------------|-------------------------------------------------|
-| **0.2**     | Very safe, neutral, factual                | _[I want to travel]_               | _[insert assistant response]_                   |
-| **0.4**     | Neutral tone with slight friendliness      | _[I want to travel]_               | _[insert response]_                             |
-| **0.6**     | Balanced: informative yet friendly         | _[I want to travel]_               | _[insert response]_                             |
-| **0.8**     | More relaxed, persuasive, promotional tone | _[I want to travel]_               | _[insert response]_                             |
-| **0.9**     | Very conversational, engaging, expressive  | _[I want to travel]_               | _[insert response]_                             |
+| **0.2**     | Very safe, neutral, factual                | _[I want to travel]_               | _[That's wonderful! To assist you better, could you please provide the destination region, the amount of coverage you are looking for, and the type of trip (e.g., vacation, business, adventure)?]_                   |
+| **0.4**     | Neutral tone with slight friendliness      | _[I want to travel]_               | _[That sounds wonderful! To assist you with travel insurance, could you please provide the destination region, the amount you wish to be covered, and the type of trip you are planning?]_                             |
+| **0.7**     | Balanced: informative yet friendly         | _[I want to travel]_               | _[That sounds exciting! To assist you better, could you please provide the destination region, the amount of coverage you are looking for, and the type of trip (e.g., vacation, business, adventure)?]_                             |
+|
+| **0.9**     | Very conversational, engaging, expressive  | _[I want to travel]_               | _[I would be happy to assist you with travel insurance for your trip. Could you please provide the destination region, the amount of coverage you are looking for, and the type of trip (e.g., vacation, business, adventure)?
+]_                             |
 
 ---
 
