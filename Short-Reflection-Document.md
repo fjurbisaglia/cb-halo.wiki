@@ -208,3 +208,132 @@ Return { reply, conversationId }
 ```
 
 ---
+
+
+## 📚 How we applied Chunking, Embeddings, RAG, and Prompt Engineering
+
+The CB Halo chatbot uses a sophisticated combination of **chunking**, **embeddings**, **RAG (Retrieval-Augmented Generation)**, and **prompt engineering** to deliver accurate, real-time, and context-aware travel insurance recommendations.
+
+Below is a detailed breakdown of how each technique was applied.
+
+---
+
+### 🔗 1. Embeddings + Vector Search (RAG)
+
+We built a full semantic retrieval pipeline combining:
+
+- 🔹 **OpenAI’s `text-embedding-3-small` model** (1536 dimensions)
+- 🔹 **Google Vertex AI Matching Engine** for high-performance vector search
+
+#### Embedding Flow:
+
+- All documents in the Firestore collection `insurances` are preprocessed via the `toText()` function, which flattens each policy into a structured descriptive string:
+  ```text
+  Plan: Global Basic
+  Region: Worldwide
+  Medical Coverage: €100000
+  Price/Day: €3.2
+  Details: Coverage includes emergency evacuation, COVID-19, lost luggage...
+  ```
+- These strings are sent in batches (64 per call) to OpenAI's embedding API using a script in Node.js.
+- The embeddings are then **upserted into Vertex AI Matching Engine** using the `upsertDatapoints()` method with unique `datapointId`s that match the Firestore document IDs.
+
+💡 **Firestore remains the source of truth**, and only the vectors are stored in Vertex AI.
+
+---
+
+### 🧩 2. Chunking Strategy
+
+While each policy is relatively short (one-paragraph description + metadata), we applied **manual chunking** by creating a consistent format in `toText()`, ensuring the embedding preserves semantic distinctions across key features:
+
+- Plan Name
+- Region
+- Medical Coverage
+- Price per Day
+- Description
+
+This consistent structure ensured that similar plans clustered together in the embedding space, improving the relevance of search results for vague or partially informed queries.
+
+There was no need for automatic splitting or token-based chunking, since all documents were small and well-structured.
+
+---
+
+### 🧠 3. RAG (Retrieval-Augmented Generation)
+
+Once a user provides enough information (destination region, coverage amount, trip type), the query is classified as **CASE 3**, triggering the full RAG flow:
+
+1. The user query is embedded in real-time via OpenAI Embeddings.
+2. The resulting vector is sent to Vertex AI Matching Engine (`findSimilarPlans()`).
+3. The top 5 matches are retrieved from Firestore, ensuring real metadata access.
+4. The results are formatted into a **context string** like:
+   ```text
+   Plan: Global Basic — €3.2/day — €100,000 coverage — Includes emergency, COVID-19
+   Plan: EU Safe — €2.1/day — €30,000 coverage — No coverage for adventure sports
+   ```
+
+5. This context string is injected into the assistant prompt using `gpt5NanoText()` to generate the final response.
+
+🧠 The **retrieved context is never modified** by the model — it is only used to shape the generation.
+
+---
+
+### ✍️ 4. Prompt Engineering
+
+Prompt engineering played a critical role in making the assistant:
+
+- Flexible across companies, languages, tones
+- Always on-topic
+- Able to handle incomplete information gracefully
+- Capable of using or ignoring context depending on the state
+
+#### 🎛 Dynamic Prompt Injection
+
+Every interaction is personalized based on real-time Firestore settings:
+
+```ts
+botSetting(botName, tone, companySlogan, companyIndustry, companyName)
+```
+
+These settings are inserted into all prompts at runtime to customize the assistant without redeploying the code.
+
+#### 🔒 Bot Rules
+
+A static prompt `BOT_RULES` enforces domain control:
+
+```txt
+- Only answer questions related to the company or the travel insurance industry.
+- If the user asks about something unrelated, politely redirect the conversation back to travel insurance.
+- Keep answers short, friendly, and helpful.
+```
+
+These rules ensure **guardrails** that prevent hallucination or off-topic conversations.
+
+#### 🧠 Decision-Based Prompt: `userQueryPrompt()`
+
+This is the heart of the intelligence layer.
+
+The assistant chooses between 3 cases:
+
+1. **CASE 1 — Missing info**:  
+   Generates a clarifying follow-up question:
+   ```json
+   { "reply": "Can you tell me the destination region?" }
+   ```
+
+2. **CASE 2 — Follow-up within context**:  
+   Uses ARC (Active Recommendation Context) to answer follow-up queries:
+   ```json
+   { "reply": "Yes, the Premium plan includes sports coverage." }
+   ```
+
+3. **CASE 3 — Retrieval required**:  
+   If all required fields are present or significantly changed:
+   ```json
+   { "query": "destination=Europe; amountCovered=30000; tripType=vacation" }
+   ```
+
+This structured logic ensures the chatbot **avoids unnecessary retrievals**, optimizes token usage, and stays natural.
+
+---
+
+This architecture enabled a robust, brand-flexible, context-aware chatbot that gives **accurate answers fast**, even when the user gives incomplete or vague input.
