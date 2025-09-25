@@ -337,3 +337,47 @@ This structured logic ensures the chatbot **avoids unnecessary retrievals**, opt
 ---
 
 This architecture enabled a robust, brand-flexible, context-aware chatbot that gives **accurate answers fast**, even when the user gives incomplete or vague input.
+
+
+
+
+
+------
+
+## 🌡️ An Example with Different Temperature Values
+
+In CB Halo, the **temperature** parameter controls how creative or deterministic the assistant's responses are. Lower values (e.g., `0.2`) make the bot more **precise, formal, and consistent**, while higher values (e.g., `0.8–0.9`) make it **more conversational, engaging, or promotional**.
+
+Below is a structured comparison table where the **same user message** is handled with **different temperature values**. You can fill in real examples from your own logs or tests.
+
+---
+
+| Temperature | Description                                | User Message                       | Assistant Response                             |
+|-------------|--------------------------------------------|------------------------------------|-------------------------------------------------|
+| **0.2**     | Very safe, neutral, factual                | _[I want to travel]_               | _[insert assistant response]_                   |
+| **0.4**     | Neutral tone with slight friendliness      | _[I want to travel]_               | _[insert response]_                             |
+| **0.6**     | Balanced: informative yet friendly         | _[I want to travel]_               | _[insert response]_                             |
+| **0.8**     | More relaxed, persuasive, promotional tone | _[I want to travel]_               | _[insert response]_                             |
+| **0.9**     | Very conversational, engaging, expressive  | _[I want to travel]_               | _[insert response]_                             |
+
+---
+
+### 📌 Notes:
+
+- All outputs use the **same prompt and context**, only temperature changes.
+- This configuration is settable **live** via [cb-halo.web.app/settings](https://cb-halo.web.app/settings) under the `Temperature` field.
+- The tone defined (e.g. `professional`, `friendly`) also interacts with temperature to influence output style.
+
+This example illustrates how **fine-tuning the temperature lets each company customize the assistant’s personality** to match their brand and audience.
+
+```ts
+// Example dynamic injection in the backend
+const openaiChat = await openai.chat.completions.create({
+  model: 'gpt-4o',
+  temperature: config.temperature,
+  ...
+});
+```
+
+--- 
+```
