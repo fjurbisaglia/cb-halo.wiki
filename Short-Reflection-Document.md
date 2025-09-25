@@ -377,4 +377,61 @@ const openaiChat = await openai.chat.completions.create({
 ```
 
 --- 
+
+
+
+## 🧠 How did you use prompt engineering effectively?
+
+Prompt engineering was a core part of the chatbot’s logic and significantly shaped the user experience. The assistant’s behavior is fully defined by a combination of structured instructions and dynamic context injection.
+
+### 🔧 Modular Prompt Design
+
+We structured the prompt into modular parts:
+
+- **Bot Identity & Tone:** Injected dynamically using settings like bot name, tone, and company slogan.
+- **Company Context:** Customized per deployment (industry, branding).
+- **Behavioral Rules:** A fixed block of rules enforced consistently across sessions.
+- **Structured Output Format:** The assistant is instructed to return either a `"reply"` or a `"query"` object, enabling clear control over the frontend behavior.
+
+This modular approach allowed the assistant to behave differently across companies or tones **without needing separate logic branches or retraining**.
+
+---
+
+### 📊 Use of Cases and Decision Logic
+
+The core of the prompt is a well-defined **decision tree** that lets the assistant self-classify user input into one of three cases:
+
+1. **CASE 1 — Missing info:** Assistant asks for more details to recommend a plan.
+2. **CASE 2 — Follow-up (ARC active):** Answers questions based on already recommended plans.
+3. **CASE 3 — Ready for new retrieval (RAG):** Triggers vector search with a structured query.
+
+Each case is explained in detail inside the prompt, ensuring the assistant understands when to ask, when to retrieve, and when to simply respond.
+
+---
+
+### 🧠 Active Recommendation Context (ARC)
+
+We introduced the concept of an **Active Recommendation Context**, which helps the assistant decide when to stop searching and start conversing. As long as the user’s follow-up message does not materially change key constraints (like destination or coverage), the assistant will continue replying within the same context, without triggering unnecessary new retrievals.
+
+This logic is **fully handled in the prompt**, making the backend function lighter and more scalable.
+
+---
+
+### 🧬 Real-Time Dynamic Injection
+
+All the dynamic fields in the prompt — such as tone, bot name, company slogan, etc. — are pulled in real time from Firestore via the admin panel. This allows **live updates to assistant personality and branding** without redeploying the code.
+
+---
+
+### 💡 Examples of Effective Prompting
+
+- Preventing off-topic responses (via strict rules at the top).
+- Forcing JSON-only outputs, eliminating extra text and formatting errors.
+- Guiding assistant to extract structured constraints like `destinationRegion`, `amountCovered`, and `tripType` from natural language.
+- Allowing casual language and emojis when `temperature` is high and tone allows for it.
+- Detecting when user queries require fresh product recommendations vs when to stay in the current conversation flow.
+
+---
+
+Overall, prompt engineering was used not just to shape **how** the assistant talks, but also **when** it acts — making the assistant capable of managing context, fallback logic, and dynamic configuration purely through its instructions.
 ```
